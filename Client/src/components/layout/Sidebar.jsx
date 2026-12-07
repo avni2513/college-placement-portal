@@ -117,16 +117,6 @@ function Sidebar({ currentPage, onNavigate, mobileOpen = false, onCloseMobile })
           <RailIcon name="profile" />
         </button>
 
-        <button
-          type="button"
-          disabled
-          className="rail-icon"
-          title="Notices"
-          aria-label="Notices"
-        >
-          <RailIcon name="events" />
-        </button>
-
         <div className="rail-spacer" />
 
         <div className="rail-icon" title="Help">
@@ -138,9 +128,6 @@ function Sidebar({ currentPage, onNavigate, mobileOpen = false, onCloseMobile })
       <aside className="sidebar">
         <div className="sidebar-heading">
           <span>Student Portal</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
         </div>
 
         <div className="sidebar-navigation">

@@ -44,8 +44,6 @@ function Topbar({
       </div>
 
       <div className="topbar-actions">
-        <span className="academic-year">Academic Year 2026–27</span>
-
         <button
           type="button"
           className="notification-button"
