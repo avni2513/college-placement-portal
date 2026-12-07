@@ -1,18 +1,38 @@
 import { useState } from 'react'
+import HelpWidget from '../components/common/HelpWidget'
+import '../components/layout/DashboardLayout.css'
+import Sidebar from '../components/layout/Sidebar'
 import Topbar from '../components/layout/Topbar'
 import StudentDashboard from '../features/dashboard/student/StudentDashboard'
 import StudentProfile from '../features/profile/pages/StudentProfile'
 
+const PAGE_METADATA = {
+  dashboard: {
+    title: 'Dashboard',
+    subtitle: 'Track your placement journey and explore new career opportunities.',
+  },
+  profile: {
+    title: 'My Profile',
+    subtitle: 'Manage your personal, academic, and career profile details.',
+  },
+}
+
 function StudentLayout({ user, onLogout }) {
-  const [currentPage] = useState('profile')
+  const [currentPage, setCurrentPage] = useState('profile')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const isStudent = !user?.role || user.role === 'STUDENT'
 
   if (!isStudent) {
     return (
-      <div className="min-h-screen bg-slate-50">
-        <Topbar user={user} onLogout={onLogout} />
-        <main className="p-6 md:p-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="min-h-screen bg-[var(--page-bg)]">
+        <Topbar
+          title={user.role === 'FPC' ? 'Faculty Placement Coordinator' : 'Admin Portal'}
+          subtitle={`Signed in as ${user.email}`}
+          user={user}
+          onLogout={onLogout}
+        />
+        <main className="page-content">
+          <div className="portal-card p-6">
             <h2 className="text-lg font-semibold text-slate-800">
               {user.role === 'FPC' ? 'Faculty Placement Coordinator Portal' : 'Admin Portal'}
             </h2>
@@ -25,22 +45,44 @@ function StudentLayout({ user, onLogout }) {
     )
   }
 
+  const pageMeta = PAGE_METADATA[currentPage] || PAGE_METADATA.profile
+
   return (
-    <div className="min-h-screen bg-slate-50">
-      {currentPage === 'dashboard' && (
-        <>
-          <Topbar user={user} onLogout={onLogout} />
-          <main className="p-6 md:p-8">
-            <StudentDashboard />
-          </main>
-        </>
+    <div className="app-layout">
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
       )}
 
-      {currentPage === 'profile' && (
-        <main className="min-h-screen bg-white">
-          <StudentProfile user={user} onLogout={onLogout} />
+      <Sidebar
+        currentPage={currentPage}
+        onNavigate={setCurrentPage}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
+
+      <div className="main-area">
+        <Topbar
+          title={pageMeta.title}
+          subtitle={pageMeta.subtitle}
+          user={user}
+          onLogout={onLogout}
+          onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
+        />
+
+        <main className="page-content">
+          {currentPage === 'dashboard' && <StudentDashboard />}
+
+          {currentPage === 'profile' && (
+            <StudentProfile user={user} onLogout={onLogout} />
+          )}
         </main>
-      )}
+      </div>
+
+      <HelpWidget />
     </div>
   )
 }

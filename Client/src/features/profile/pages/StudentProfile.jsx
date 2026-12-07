@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import ProfileMenu from '../../../components/layout/ProfileMenu'
 import api from '../../../services/api'
 import EducationDetails from './components/education/EducationDetails'
 import InternshipWorkExperience from './components/internship/InternshipWorkExperience'
@@ -17,18 +16,6 @@ const profileSections = [
   'Extra-curricular Activities',
   'Resume, Docs & Write-ups',
   'Guardians',
-]
-
-const mainNavigation = [
-  { label: 'Home', icon: '⌂' },
-  { label: 'Job Profiles', icon: '▱' },
-  { label: 'My Profile', icon: '♙' },
-  { label: 'Interviews', icon: '▣' },
-  { label: 'Assessments', icon: '▤' },
-  { label: 'Events', icon: '▦' },
-  { label: 'Competitions', icon: '♜' },
-  { label: 'Resume', icon: '▧' },
-  { label: 'Launchpad', icon: '↗' },
 ]
 
 const requestFields = [
@@ -60,7 +47,7 @@ function getPhoneVerificationStatus(response) {
   ) || null
 }
 
-function StudentProfile({ user, onLogout }) {
+function StudentProfile() {
   const [activeSection, setActiveSection] = useState('Basic Details')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -523,133 +510,73 @@ function StudentProfile({ user, onLogout }) {
     )?.label || ''
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
-      {/* Header */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl font-bold text-indigo-600">
-            ≋
-          </span>
-          <h1 className="text-xl font-semibold">Profile</h1>
+    <div className="flex flex-col gap-6 text-slate-800 md:flex-row md:items-start">
+      {/* Profile Sidebar */}
+      <aside className="hidden w-64 shrink-0 rounded-xl border border-slate-200 bg-white shadow-[var(--card-shadow)] md:block">
+        <div className="border-b border-slate-100 px-4 py-7 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-3xl text-blue-600">
+            👤
+          </div>
+
+          <h2 className="mt-4 font-semibold text-slate-900">
+            {savedBasicDetails.fullName || 'Student Name'}
+          </h2>
+
+          <p className="mt-1 text-sm text-slate-500">
+            Superset ID: 0000000
+          </p>
         </div>
 
-        <div className="flex items-center gap-3 text-lg text-slate-600 sm:gap-6">
-          <button type="button" aria-label="Settings">⚙</button>
-          <button type="button" aria-label="Download">↓</button>
+        <nav className="space-y-1 px-3 py-4">
+          {profileSections.map((section) => (
+            <button
+              key={section}
+              type="button"
+              onClick={() => handleSectionChange(section)}
+              className={`w-full rounded-lg px-3 py-2.5 text-left text-sm transition ${
+                activeSection === section
+                  ? 'bg-blue-50 font-medium text-blue-600'
+                  : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              {section}
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Main Content */}
+      <div className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white p-5 shadow-[var(--card-shadow)] sm:p-7">
+        {/* Mobile Navigation */}
+        <div className="mb-6 md:hidden">
           <button
             type="button"
-            aria-label="Notifications"
-            className="relative"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left font-medium"
           >
-            ♧
-            <span className="absolute -right-2 -top-2 rounded-full bg-red-500 px-1.5 text-xs text-white">
-              32
-            </span>
+            {activeSection}
+            <span>{mobileMenuOpen ? '▲' : '▼'}</span>
           </button>
 
-          <ProfileMenu
-            user={user}
-            fallbackName={savedBasicDetails.fullName}
-            onLogout={onLogout}
-          />
+          {mobileMenuOpen && (
+            <nav className="mt-2 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
+              {profileSections.map((section) => (
+                <button
+                  key={section}
+                  type="button"
+                  onClick={() => handleSectionChange(section)}
+                  className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${
+                    activeSection === section
+                      ? 'bg-blue-50 font-medium text-blue-600'
+                      : 'hover:bg-slate-50'
+                  }`}
+                >
+                  {section}
+                </button>
+              ))}
+            </nav>
+          )}
         </div>
-      </header>
-
-      <div className="flex min-h-[calc(100vh-64px)]">
-        {/* Main Navigation */}
-        <aside className="hidden w-24 shrink-0 border-r border-slate-200 bg-white md:flex md:flex-col md:items-center">
-          <nav className="w-full flex-1 py-4">
-            {mainNavigation.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => {
-                  if (item.label === 'My Profile') {
-                    handleSectionChange('Basic Details')
-                  }
-                }}
-                className={`flex min-h-[66px] w-full flex-col items-center justify-center gap-1 text-xs transition ${
-                  item.label === 'My Profile'
-                    ? 'border-l-4 border-indigo-600 bg-indigo-50 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                <span className="text-xl">{item.icon}</span>
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </nav>
-
-          <button type="button" className="py-4 text-xs text-slate-500">
-            ⓘ Help
-          </button>
-        </aside>
-                {/* Profile Sidebar */}
-        <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white md:block">
-          <div className="border-b border-slate-100 px-4 py-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-3xl">
-              👤
-            </div>
-
-            <h2 className="mt-5 font-semibold text-slate-900">
-              {savedBasicDetails.fullName || 'Student Name'}
-            </h2>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Superset ID: 0000000
-            </p>
-          </div>
-
-          <nav className="space-y-1 px-3 py-4">
-            {profileSections.map((section) => (
-              <button
-                key={section}
-                type="button"
-                onClick={() => handleSectionChange(section)}
-                className={`w-full rounded-md px-3 py-2.5 text-left text-sm transition ${
-                  activeSection === section
-                    ? 'bg-indigo-50 font-medium text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {section}
-              </button>
-            ))}
-          </nav>
-        </aside>
-
-        {/* Main Content */}
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-12 xl:px-16">
-          {/* Mobile Navigation */}
-          <div className="mb-6 md:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-left font-medium"
-            >
-              {activeSection}
-              <span>{mobileMenuOpen ? '▲' : '▼'}</span>
-            </button>
-
-            {mobileMenuOpen && (
-              <nav className="mt-2 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
-                {profileSections.map((section) => (
-                  <button
-                    key={section}
-                    type="button"
-                    onClick={() => handleSectionChange(section)}
-                    className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${
-                      activeSection === section
-                        ? 'bg-indigo-50 text-indigo-700'
-                        : 'hover:bg-slate-50'
-                    }`}
-                  >
-                    {section}
-                  </button>
-                ))}
-              </nav>
-            )}
-          </div>
 
           {/* Active Section */}
           <section>
@@ -911,7 +838,7 @@ function StudentProfile({ user, onLogout }) {
                         <button
                           type="submit"
                           disabled={contactSaving}
-                          className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {contactSaving ? 'Saving...' : 'Save Changes'}
                         </button>
@@ -1092,7 +1019,6 @@ function StudentProfile({ user, onLogout }) {
               </div>
             )}
           </section>
-        </main>
       </div>
 
       {/* CHANGE REQUEST MODAL */}
@@ -1250,7 +1176,7 @@ function StudentProfile({ user, onLogout }) {
                 <button
                   type="submit"
                   disabled={requestSubmitting}
-                  className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {requestSubmitting ? 'Submitting...' : 'Submit Request'}
                 </button>

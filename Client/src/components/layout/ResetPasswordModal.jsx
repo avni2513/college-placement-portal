@@ -146,7 +146,7 @@ function ResetPasswordModal({ onClose }) {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-slate-300 px-3.5 py-2.5 pr-11 text-sm text-slate-900 outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 disabled:bg-slate-100 disabled:text-slate-400'
+    'w-full rounded-lg border border-slate-300 px-3.5 py-2.5 pr-11 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 disabled:bg-slate-100 disabled:text-slate-400'
 
   const labelClass = 'mb-1.5 block text-sm font-medium text-slate-700'
 
@@ -300,7 +300,7 @@ function ResetPasswordModal({ onClose }) {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-800 disabled:opacity-50"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
             >
               {submitting ? 'Updating...' : 'Update Password'}
             </button>
