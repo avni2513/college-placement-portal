@@ -356,6 +356,48 @@ const api = {
       del(`/work-experience/${encodeURIComponent(id)}`),
   },
 
+  skills: {
+    list: () =>
+      get('/skills'),
+
+    create: (body) =>
+      post('/skills', body),
+
+    update: (id, body) =>
+      put(`/skills/${encodeURIComponent(id)}`, body),
+
+    remove: (id) =>
+      del(`/skills/${encodeURIComponent(id)}`),
+  },
+
+  languages: {
+    list: () =>
+      get('/languages'),
+
+    create: (body) =>
+      post('/languages', body),
+
+    update: (id, body) =>
+      put(`/languages/${encodeURIComponent(id)}`, body),
+
+    remove: (id) =>
+      del(`/languages/${encodeURIComponent(id)}`),
+  },
+
+  subjects: {
+    list: () =>
+      get('/subjects'),
+
+    create: (body) =>
+      post('/subjects', body),
+
+    update: (id, body) =>
+      put(`/subjects/${encodeURIComponent(id)}`, body),
+
+    remove: (id) =>
+      del(`/subjects/${encodeURIComponent(id)}`),
+  },
+
   files: {
     url: (path) =>
       `${API_BASE_URL.replace(/\/api$/, '')}${path.startsWith('/') ? path : `/${path}`}`,
