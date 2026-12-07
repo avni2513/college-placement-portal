@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ResetPasswordModal from './ResetPasswordModal'
 
 const ROLE_LABELS = {
   STUDENT: 'Student',
@@ -35,6 +36,7 @@ function formatRole(role) {
 
 function ProfileMenu({ user, fallbackName = '', onLogout, showSummary = false, avatarClassName = '' }) {
   const [open, setOpen] = useState(false)
+  const [resetModalOpen, setResetModalOpen] = useState(false)
   const containerRef = useRef(null)
 
   const displayName = getUserDisplayName(user, fallbackName)
@@ -65,6 +67,11 @@ function ProfileMenu({ user, fallbackName = '', onLogout, showSummary = false, a
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [open])
+
+  const handleResetPasswordClick = () => {
+    setOpen(false)
+    setResetModalOpen(true)
+  }
 
   const handleLogoutClick = () => {
     setOpen(false)
@@ -110,6 +117,30 @@ function ProfileMenu({ user, fallbackName = '', onLogout, showSummary = false, a
             <button
               type="button"
               role="menuitem"
+              onClick={handleResetPasswordClick}
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100 focus:bg-slate-100 focus:outline-none"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              >
+                <circle cx="7.5" cy="15.5" r="5.5" />
+                <path d="m21 2-9.6 9.6" />
+                <path d="m15.5 7.5 3 3L22 7l-3-3" />
+              </svg>
+              <span>Reset Password</span>
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
               onClick={handleLogoutClick}
               className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 focus:bg-red-50 focus:outline-none"
             >
@@ -132,6 +163,10 @@ function ProfileMenu({ user, fallbackName = '', onLogout, showSummary = false, a
             </button>
           </div>
         </div>
+      )}
+
+      {resetModalOpen && (
+        <ResetPasswordModal onClose={() => setResetModalOpen(false)} />
       )}
     </div>
   )
