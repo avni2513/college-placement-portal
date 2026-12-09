@@ -299,6 +299,31 @@ describe("Stage 3: Placement Drive & Application APIs (/api/applications)", () =
       assert.equal(res.status, 409);
       assert.equal(res.body.error.code, "DUPLICATE_APPLICATION");
     });
+
+    it("accepts non-UUID seeded drive IDs such as novatech-drive-id", async () => {
+      const token = mockAuth("STUDENT", { cgpa: 8.5 });
+      const seededDriveId = "novatech-drive-id";
+
+      stubMethod(prisma.placementDrive, "findUnique", async () => ({
+        ...sampleDrive,
+        id: seededDriveId
+      }));
+      stubMethod(prisma.student, "findUnique", async () => ({ id: STUDENT_ID, cgpa: 8.5 }));
+      stubMethod(prisma.application, "findUnique", async () => null);
+      stubMethod(prisma.application, "create", async ({ data }) => ({
+        id: "app-seeded-1",
+        ...data,
+        appliedAt: new Date()
+      }));
+
+      const res = await request(app)
+        .post("/api/applications")
+        .set("Authorization", `Bearer ${token}`)
+        .send({ driveId: seededDriveId });
+
+      assert.equal(res.status, 201);
+      assert.equal(res.body.data.driveId, seededDriveId);
+    });
   });
 
   describe("GET /api/applications/me", () => {

@@ -4,7 +4,9 @@ const createApplicationSchema = {
   body: z.object({
     driveId: z
       .string({ required_error: "driveId is required" })
-      .uuid("Invalid drive ID format")
+      .trim()
+      .min(1, "driveId is required")
+      .max(128, "Invalid drive ID format")
   })
 };
 
