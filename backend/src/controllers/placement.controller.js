@@ -216,9 +216,9 @@ exports.getCycleDrives = async (req, res) => {
     }
 
     let drives = await prisma.placementDrive.findMany({
-      where: {
-        cycleId: cycle.id
-      },
+      where: cycle.isCurrent
+        ? { OR: [{ cycleId: cycle.id }, { cycleId: null }] }
+        : { cycleId: cycle.id },
       include: {
         company: true
       },
